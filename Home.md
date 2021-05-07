@@ -8,8 +8,19 @@ investigate the use of formal verification tools for logic locking deobfuscation
 The source code is released under a BSD-3-Clause license as basis for further research.
 
 # Introduction
-This tool uses an open source formal verification tool called SymbiYosys to perform
-sequential SAT attack as originally proposed in [this](https://ieeexplore.ieee.org/abstract/document/8203757)
+This tool includes multiple modules to parse `bench` and verilog format and two separate interfaces to implement the 
+so-called SAT attack on combinational and sequential circuits. This attack is based on the papers proposed by 
+late [Pramod Subramanyan](https://ieeexplore.ieee.org/abstract/document/7140252) for combinational circuits and 
+[El Massad](https://ieeexplore.ieee.org/abstract/document/8203757)
+
+
+<object data="https://github.com/gate-lab/RANE/blob/master/sat.pdf" type="application/pdf" width="700px">
+    <embed src="https://github.com/gate-lab/RANE/blob/master/sat.pdf">
+    </embed>
+</object>
+
+an open source formal verification tool called SymbiYosys to perform
+sequential SAT attack as originally proposed in 
 paper. SymbiYosys could accept any design in Verilog. This tool generates necessary components in Verilog based on the provided
 original and obfuscated circuits to perform sequential SAT attack. In each iteration of the attack, after finding a
 distinguishing input sequence, it will be used as input(s) for a new copy of the circuit and then added to the main module.
