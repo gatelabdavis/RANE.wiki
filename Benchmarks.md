@@ -14,7 +14,28 @@ ISCAS'85 includes the following combinational circuits:
 | c6288        | 2406        | 32      | 32       | 16-bit Multiplier
 | c7552        | 3512        | 207     | 108      | 32-bit adder/comparator
 
+# MCNC
+MCNC includes the following combinational circuits:
+
+| Circuit      | Total Gates |#inputs  | #outputs | Description                                   
+|--------------|-------------|---------|----------|----------------------
+| apex2        | 610         | 39      | 3        | 
+| apex4        | 5360        | 10      | 19       | 
+| dalu         | 2298        | 75      | 16       | 
+| des          | 6473        | 256     | 245      |
+| ex1010       | 5066        | 10      | 10       | 
+| ex5          | 1055        | 8       | 63       | 
+| i4           | 338         | 192     | 6        | 
+| i7           | 1315        | 199     | 67       | 
+| i8           | 2464        | 133     | 81       | 
+| i9           | 1035        | 88      | 63       | 
+| k2           | 1815        | 46      | 45       | 
+| seq          | 3519        | 41      | 35       | 
+
 # ISCAS'89
+The original ISCAS'89 benchmark suite is provided in this repository. These benchmarks are modified for this tool 
+by removing unnecessary/unconnected signals like VDD and GND. We have also changed the names of primitive gates to standard
+Verilog names.
 ISCAS'89 includes the following sequential circuits:
 
 | Circuit      | Total Gates | #inputs  | #outputs | #FFs   |  Description                                   

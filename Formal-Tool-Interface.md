@@ -1,4 +1,18 @@
-## Usage
+# Installation
+Install the following prerequisites:
+
+1. Install Swig, Python 3.9, Pyverilog, python-ply, libgmp3-dev   
+2. Install Yosys, SymbiYosys, Yices2, Z3, and super_prove by following [this](https://symbiyosys.readthedocs.io/en/latest/quickstart.html) guide.
+Make sure each individual tool could be executed without error.
+3. Clone the repository
+
+    ```.sh
+    git clone https://github.com/gate-lab/RANE.git
+    cd RANE
+    git submodule update --init
+    ```
+
+# Usage
 All these commands have been tested in Ubuntu 21.04. You can execute the attack for the provided `s1196` circuit
 obfuscated using 10 random keys with this command:
 
@@ -27,18 +41,18 @@ obfuscated using 10 random keys with this command:
 [16:20:20.0789 perform WARNING] key: 10'b0010010010
 [16:20:20.0790 execution_time WARNING] total time: 9.31s
 ```
-`main.py` reads the original circuit from the path defined by `-b` and the obfuscated circuit from the path
+
+`main_formal.py` reads the original circuit from the path defined by `-b` and the obfuscated circuit from the path
 defined by `-o` options.
 Both of these files should be in Verilog format and include the top module with the same name as the original circuit
-filename (`s1196` for original circuit and `s1196_obf` for obfuscated circuit in here).
-
+filename (`s1196` for original circuit and `s1196_obf` for obfuscated circuit in this example).
 
 These are the available options for `main_formal.py`:
 ```console
 >> python main.py -h
 usage: main.py [-h] [-p P] -b B -o O [-l]
 
-Sequential SAT attack implementation with SymbiYosys
+Sequential SAT attack implementation with SymbiYosys/JasperGold
 
 optional arguments:
   -h, --help  show this help message and exit
@@ -57,37 +71,38 @@ module filename(clk, input1, input2, ..., inputn, output1, output2, ..., outputn
 
 For the obfuscated module this order is:
 ```
-module filename_obf(clk, input1, input2, ..., inputn, output1, output2, ..., outputn, keys);
+module filename_obf(clk, input1, input2, ..., inputn, output1, output2, ..., outputn, keyinput);
 ```
 
-In the current implementation `keys` is only one parameter and its width is defined within the module (see the provided
+In the current implementation `keyinput` is only one parameter and its width is defined within the module (see the provided
 examples for more info).
 
 As mentioned above, this tool only accepts designs in Verilog format. For `.bench` files you need to convert them
 to Verilog format using the following command:
 ```console
-python converter.py -b cicuit.bench
+python3 file/converter.py -b cicuit.bench
 ```
 
 **Note:** In this tool, boundary and boundary increase step (for BMC) is hardcoded in the code as `depth = 5` and 
 `step = 5`. They can be changed in `main_formal.py`.
 
-**Note:** A working directory named `lockbox` will be created in the home directory of the current user for storing the
-intermediate files during execution.
+**Note:** By default, a working directory named `lockbox` will be created in the home directory of the current user for storing the
+intermediate files during execution. You can change its path in `main_formal.py`.
 
-## Benchmarks
-The original ISCAS'89 benchmark suite is provided in this repository. These benchmarks are modified for this tool 
-by removing unnecessary signals like VDD and GND. We have also changed the names of primitive gates to standard
-Verilog names.
-
-You can generate new benchmark files using n-bit keys for key controlled xor/xnor gates in random places with this command:
+# Benchmarks
+You can generate new obfuscated circuits with n-bit keys using xor/xnor gates in random places with this command:
 ```.sh
 python3 enc_formal.py -b benchmarks/verilog/iscas/s1196.v -m rnd -k n
 ```
-The output file will be written in `benchmarks/verilog/rnd/s1196_n.v`.
+The output file will be written to `benchmarks/verilog/rnd/s1196_n.v`.
 
-## Solver Support
-SymbiYosys supports various SAT/SMT solvers for different modes of operation. 
+# Solver Support
+By default this tool is set to use SymbiYosys as the formal verification tool for finding counterexamples for the 
+generated verilog modules. If you have Cadence JasperGold installed on your system, you can switch to that by changing
+`solver` variable to `jaspergold` in `main_formal.py`. 
+
+## Configuring different engines in SymbiYosys
+SymbiYosys supports various SAT/SMT engines for different modes of operation. 
 Also, this tool provides support to any formal verification tool that accepts SMT2 format file as its input.
 
 The list of available solvers is as follows:
@@ -102,10 +117,11 @@ The list of available solvers is as follows:
 | super_prove | UMC     | An unbounded model checker based on ABC [[Link](https://bitbucket.org/sterin/super_prove_build/src/default/)]
 | avy         | UMC     | Avy is an AIGER Model Checker that combines Interpolation and Property Directed Rachability [[Link](https://arieg.bitbucket.io/avy/)]
 
-Currently, Yices 2 is hardcoded as the only option in the code but it could be changed in `main_formal.py`.
+Currently, Yices 2 is configured in the code, but it could be changed in `main_formal.py` for any of the above solvers.
+Note that, the corresponding solver needed to be installed.
 
-## Optimizations
-By default, SymbiYosys generates a testbench and the corresponding VCD file for
+# Optimizations for SymbiYosys
+By default, SymbiYosys generates a testbench, and the corresponding VCD file for
 the counterexample in each iteration. Usually, VCD is a very large file and takes a long time
 to be written and is unnecessary in the deobfuscation process. VCD generation can not be
 disabled through SymbiYosys input options and should be disabled by commenting the related part in its code.
@@ -128,7 +144,7 @@ to
         logfile=open(logfile_prefix + ".txt", "w"), logstderr=(not progress))
 ```
 
-And then you need to install Symbiyosys again:
+And then you need to install SymbiYosys again:
 
     ```.sh
     cd symbi_attack
@@ -136,7 +152,7 @@ And then you need to install Symbiyosys again:
     ```
 
 # Common Issues
-#### libreadline.so.6 not found when executing suprove
+#### libreadline.so.6 not found when executing suprove in SymbiYosys
 ```console
 cd /lib/x86_64-linux-gnu
 sudo ln -s libreadline.so.8.0 libreadline.so.6

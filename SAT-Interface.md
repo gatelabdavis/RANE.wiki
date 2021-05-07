@@ -1,13 +1,14 @@
 This tool uses pySMT library to implement combinational SAT attack as proposed in [here](https://ieeexplore.ieee.org/abstract/document/7140252) and 
-the sequential SAT attack as originally proposed in [this](https://ieeexplore.ieee.org/abstract/document/8203757?casa_token=4xXF-5H6bVsAAAAA:H9iWDoD2k9OqdVYbBB_UXP--mPd_of8Ny1MR8_hfpHhBfblg4Wbx3AhaiggA5-TR-zoofYbRxw)
+the sequential SAT attack as originally proposed in [this](https://ieeexplore.ieee.org/abstract/document/8203757)
 paper. pySMT is a high-level API that let the user defines formulas in an independent way from the underlying SAT
 or SMT solver. The provided tool in this repository generates necessary formulas based on the provided
 original and obfuscated circuits to perform combinational or sequential SAT attack.
 
+
 ## Installation
 Install the following prerequisites:
 
-1. Install Python 3.x, python-ply, Cython, Pyverilog
+1. Install Python 3.9, python-ply, Cython, Pyverilog
 2. Install pySMT and Yices 2 by following [this](https://github.com/pysmt/pysmt) guide.
 Make sure each individual tool could be executed without error.
 5. Clone the repository
@@ -17,7 +18,7 @@ Make sure each individual tool could be executed without error.
     cd symbi_attack
     git submodule update --init
     ```
-
+   
 ## Usage
 All these commands have been tested in Ubuntu 21.04. You can execute the attack for the provided `s1196` circuit
 obfuscated using 10 random keys with this command:
