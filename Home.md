@@ -37,3 +37,6 @@ Make sure each individual tool could be executed without error.
     cd RANE
     git submodule update --init
     ```
+## Benchmark Files
+ISCAS'85 and ISCAS'89 circuits are provided in the benchmarks folder. These benchmarks are available in `.bench` and
+`.v` format. For more information on the benchmark circuits check [Benchmarks](wiki/Benchmarks) page.
