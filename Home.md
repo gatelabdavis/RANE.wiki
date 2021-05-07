@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="350" src="/gate-lab/RANE/blob/master/Logo.png" />
+  <img width="300" src="/gate-lab/RANE/blob/master/Logo.png" />
 </p>
 
 This repository contains RANE, the research platform which was created at George Mason University's GATE Lab to
@@ -14,7 +14,7 @@ The combinational attack is based on the paper proposed by
 late [Pramod Subramanyan](https://ieeexplore.ieee.org/abstract/document/7140252) and has the following algorithm:
 
 <p align="center">
-  <img width="400" src="/gate-lab/RANE/blob/master/sat.png" />
+  <img width="300" src="/gate-lab/RANE/blob/master/sat.png" />
 </p>
 
 [El Massad](https://ieeexplore.ieee.org/abstract/document/8203757) proposed an extension to this attack for sequential
