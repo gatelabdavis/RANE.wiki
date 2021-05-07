@@ -1,6 +1,6 @@
 # RANE: Reversal Assessment of Netlist Encryption
 <p align="center">
-  <img width="450" src="https://github.com/gate-lab/RANE/blob/master/Logo.png" />
+  <img width="350" src="https://github.com/gate-lab/RANE/blob/master/Logo.png" />
 </p>
 
 
