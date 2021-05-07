@@ -1,3 +1,7 @@
+RANE generates necessary components in Verilog based on the provided original and obfuscated circuits to perform sequential SAT attack. 
+In each iteration of the attack, after finding a
+distinguishing input sequence, it will be used as input(s) for a new copy of the circuit and then added to the main module.
+
 # Installation
 Install the following prerequisites:
 
@@ -11,6 +15,9 @@ Make sure each individual tool could be executed without error.
     cd RANE
     git submodule update --init
     ```
+
+# Directory Structure
+
 
 # Usage
 All these commands have been tested in Ubuntu 21.04. You can execute the attack for the provided `s1196` circuit

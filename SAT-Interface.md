@@ -5,7 +5,7 @@ or SMT solver. The provided tool in this repository generates necessary formulas
 original and obfuscated circuits to perform combinational or sequential SAT attack.
 
 
-## Installation
+# Installation
 Install the following prerequisites:
 
 1. Install Python 3.9, python-ply, Cython, Pyverilog
@@ -18,8 +18,11 @@ Make sure each individual tool could be executed without error.
     cd symbi_attack
     git submodule update --init
     ```
-   
-## Usage
+
+# Directory Structure
+
+
+# Usage
 All these commands have been tested in Ubuntu 21.04. You can execute the attack for the provided `s1196` circuit
 obfuscated using 10 random keys with this command:
 

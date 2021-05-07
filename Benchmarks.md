@@ -49,3 +49,5 @@ ISCAS'89 includes the following sequential circuits:
 | s386     |  | 
 | s400     |  | 
 | s420     |  |
+
+# Directory Structure
