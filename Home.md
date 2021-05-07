@@ -36,13 +36,13 @@ include SVA assumptions and assertions needed to find the desirable distinguishi
 interface, then, feeds these files to a formal verification tool to find a counterexample with desired values.
 
 Currently, this interface supports SymbiYosys and Cadence JasperGold. One major feature of this interface is that it
-could accept any valid Verilog input, including designs with multiple Verilog files and designs with hierarchies and complex blocks.
-Also, by using formal verification tools, unrolling of the sequential circuit happens implicitly inside the tool, which
-simplifies the attack implementation with much more flexibility.
+could accept any valid Verilog input, including designs with multiple Verilog files and designs with hierarchies and
+complex blocks. Also, by using formal verification tools, unrolling of the sequential circuit happens implicitly inside
+the tool, which simplifies the attack implementation with much more flexibility.
 
 Our main audience for developing this interface was hardware security research community. By using this tool it is
-possible to implement and insert any logic locking structure/modification in high-level Verilog/SystemVerilog in
-a Verilog circuit and evaluate it directly without any synthesis or structure simplification. This could provide
+possible to implement and insert any logic locking structure/modification in high-level Verilog/SystemVerilog in a
+Verilog circuit and evaluate it directly without any synthesis or structure simplification. This could provide
 researchers with much higher flexibility and easier access to an evaluation platform.
 
 Details of this interface and its usage is available in [SAT Interface](wiki/Formal-Tool-Interface) page.
@@ -55,19 +55,21 @@ Details of this interface is available in [SAT Interface](wiki/SAT-Interface) pa
 
 ## Parsers
 
-Obfuscated and original circuit/designs needed to be parsed prior to the attack. Two parser is provided for `bench` and 
-Verilog format that could read the necessary port definitions and also the complete structure of the circuit if it is 
-needed for gate level netlists.
+Obfuscated and original circuit/designs needed to be parsed prior to the attack. Two parser is provided for `bench` and
+Verilog formats that could read the necessary port definitions and if needed, the complete structure of the circuit for gate level netlists.
+Pyverilog could also be used for parsing purposes, but it is slow for large circuits.
 
 ## Graph Interface
 
-Some 
+In some cases, like detecting cycles in a netlist, we need to apply graph-related algorithms on the equivalent directed
+cyclic graph (DCG) of the circuit. RANE includes a translator that parses a netlist and ports it into a graph data
+structure in NetworkX. NetworkX includes most of the useful graph algorithms and its output could be used in the attack process
+or for obfuscation purposes.
 
 ## Benchmark Files
 
-ISCAS'85, ISCAS'89, and MCNC circuits are provided in the benchmarks folder. These benchmarks are available in `.bench`
-and
-`.v` format. For more information on the benchmark circuits check [Benchmarks](wiki/Benchmarks) page.
+ISCAS'85, ISCAS'89, and MCNC circuits are provided in the `benchmarks` folder. These benchmarks are available in `.bench`
+and `.v` format. For more information on the benchmark circuits check [Benchmarks](wiki/Benchmarks) page.
 
 # Other Tools for Hardware Security Research
 
@@ -78,5 +80,16 @@ comb/seq attack.
 
 [Design-for-Excellence Lab](https://github.com/DfX-NYUAD): Github of research team in NYU Abu Dhabi.
 
-[HAL](https://github.com/emsec/hal): a comprehensive netlist reverse engineering and manipulation framework by Ruhr
+[HAL](https://github.com/emsec/hal): A comprehensive netlist reverse engineering and manipulation framework by Ruhr
 University.
+
+# Acknowledgement
+We have used the following packages for developing RANE:
+
+[SymbiYosys](https://symbiyosys.readthedocs.io/en/latest/): Formal verification tool
+
+[Pyverilog](https://github.com/PyHDI/Pyverilog): Verilog parser, analyzer, generator
+
+[pySMT](https://github.com/pysmt/pysmt): Provide a SAT independent interface to SAT solvers 
+
+[NetworkX](https://networkx.org/): Graph processing

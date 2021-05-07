@@ -20,14 +20,23 @@ Make sure each individual tool could be executed without error.
     ```
 
 # Directory Structure
-
+This module is accessible using `main_sat.py` and its components are in the `sat` folder.
+```
+📦sat
+ ┣ 📜__init__.py
+ ┣ 📜attack_comps.py - helper module that generates required SAT caluses
+ ┣ 📜besat.py - an implementation of BeSAT, does not include ternary simulation
+ ┣ 📜comb_attack.py - a simple implementation of combinational SAT attack
+ ┣ 📜enc_sat.py - implements random obfuscation
+ ┗ 📜seq_attack.py - main module of the attack that implements the attack logic
+```
 
 # Usage
 All these commands have been tested in Ubuntu 21.04. You can execute the attack for the provided `s1196` circuit
 obfuscated using 10 random keys with this command:
 
 ```console
->> python seq_attack.py -b benchmarks/bench/iscas/s1196.v -o benchmarks/bench/rnd/s1196_10.v
+>> python3 main_sat.py -b benchmarks/bench/iscas/s1196.v -o benchmarks/bench/rnd/s1196_10.v
  _                _    ____            
 | |              | |  |  _ \           
 | |     ___   ___| | _| |_) | _____  __
