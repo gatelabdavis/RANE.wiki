@@ -1,5 +1,7 @@
 # RANE: Reversal Assessment of Netlist Encryption
-[[https://github.com/gate-lab/RANE/blob/master/Logo.png|width=250]]
+<p align="center">
+  <img width="450" src="https://github.com/gate-lab/RANE/blob/master/Logo.png" />
+</p>
 
 This repository contains the research platform which was created at George Mason University's GATE Lab to 
 investigate the use of formal verification tools for logic locking deobfuscation.
