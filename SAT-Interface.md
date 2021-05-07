@@ -1,4 +1,3 @@
-# SAT Interface
 This tool uses pySMT library to implement combinational SAT attack as proposed in [here](https://ieeexplore.ieee.org/abstract/document/7140252) and 
 the sequential SAT attack as originally proposed in [this](https://ieeexplore.ieee.org/abstract/document/8203757?casa_token=4xXF-5H6bVsAAAAA:H9iWDoD2k9OqdVYbBB_UXP--mPd_of8Ny1MR8_hfpHhBfblg4Wbx3AhaiggA5-TR-zoofYbRxw)
 paper. pySMT is a high-level API that let the user defines formulas in an independent way from the underlying SAT

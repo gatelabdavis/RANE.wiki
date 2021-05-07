@@ -1,5 +1,3 @@
-# Formal Tool Interface
-
 ## Usage
 All these commands have been tested in Ubuntu 21.04. You can execute the attack for the provided `s1196` circuit
 obfuscated using 10 random keys with this command:
