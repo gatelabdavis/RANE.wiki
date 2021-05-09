@@ -40,7 +40,7 @@ All these commands have been tested in Ubuntu 21.04. You can execute the attack 
 obfuscated using 100 random keys with this command:
 
 ```console
->> python3 main_sat.py -b benchmarks/bench/iscas/s1196.bench -o benchmarks/bench/rnd/s1196_100.bench
+>> python3 main_sat.py -b benchmarks/bench/original/s1196.bench -o benchmarks/bench/rnd/s1196_100.bench
   _____            _   _ ______ 
  |  __ \     /\   | \ | |  ____|
  | |__) |   /  \  |  \| | |__   

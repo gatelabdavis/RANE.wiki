@@ -39,7 +39,7 @@ All these commands have been tested in Ubuntu 21.04. You can execute the attack 
 obfuscated using 10 random keys with this command:
 
 ```console
->> python3 main_formal.py -b benchmarks/verilog/iscas/s1196.v -o benchmarks/verilog/rnd/s1196_10.v
+>> python3 main_formal.py -b benchmarks/verilog/original/s1196.v -o benchmarks/verilog/rnd/s1196_10.v
   _____            _   _ ______ 
  |  __ \     /\   | \ | |  ____|
  | |__) |   /  \  |  \| | |__   
