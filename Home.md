@@ -50,25 +50,26 @@ Details of this interface and its usage is available in [SAT Interface](wiki/For
 ## SAT Interface
 
 This interface uses pySMT to implement Seq/SAT attack. Similar to the original SAT attack developed by Subramanyan, this
-interface applies tseiting transform on circuit elements and supports only the primitive NOT/AND/NAND/XOR/XNOR gates.
-Details of this interface is available in [SAT Interface](wiki/SAT-Interface) page.
+interface applies Tseitin transformation on gate level elements and supports only the primitive
+NOT/AND/NAND/OR/NOR/XOR/XNOR gates. Details of this interface is available in [SAT Interface](wiki/SAT-Interface) page.
 
 ## Parsers
 
-Obfuscated and original circuit/designs needed to be parsed prior to the attack. Two parser is provided for `bench` and
-Verilog formats that could read the necessary port definitions and if needed, the complete structure of the circuit for gate level netlists.
-Pyverilog could also be used for parsing purposes, but it is slow for large circuits.
+Obfuscated and original circuits/designs needed to be parsed prior to the attack. Two parsers are provided for `bench` and
+Verilog formats that could read the necessary port definitions and if needed, the complete structure of the circuit for
+gate level netlists. Pyverilog could also be used for parsing purposes, but it is slow for large circuits.
 
 ## Graph Interface
 
 In some cases, like detecting cycles in a netlist, we need to apply graph-related algorithms on the equivalent directed
 cyclic graph (DCG) of the circuit. RANE includes a translator that parses a netlist and ports it into a graph data
-structure in NetworkX. NetworkX includes most of the useful graph algorithms and its output could be used in the attack process
-or for obfuscation purposes.
+structure in NetworkX. NetworkX includes most of the useful graph algorithms and its output could be used in the attack
+process or for obfuscation purposes.
 
 ## Benchmark Files
 
-ISCAS'85, ISCAS'89, and MCNC circuits are provided in the `benchmarks` folder. These benchmarks are available in `.bench`
+ISCAS'85, ISCAS'89, and MCNC circuits are provided in the `benchmarks` folder. These benchmarks are available
+in `.bench`
 and `.v` format. For more information on the benchmark circuits check [Benchmarks](wiki/Benchmarks) page.
 
 # Other Tools for Hardware Security Research
@@ -78,18 +79,21 @@ comb/seq attack.
 
 [SLD](https://bitbucket.org/spramod/host15-logic-encryption): Original tool developed by Subramanyan for SAT attack.
 
+[CircuitGraph](https://github.com/circuitgraph/circuitgraph): Tools for working with circuits as graphs in Python by CMU.
+
 [Design-for-Excellence Lab](https://github.com/DfX-NYUAD): Github of research team in NYU Abu Dhabi.
 
 [HAL](https://github.com/emsec/hal): A comprehensive netlist reverse engineering and manipulation framework by Ruhr
 University.
 
 # Acknowledgement
+
 We have used the following packages for developing RANE:
 
 [SymbiYosys](https://symbiyosys.readthedocs.io/en/latest/): Formal verification tool
 
 [Pyverilog](https://github.com/PyHDI/Pyverilog): Verilog parser, analyzer, generator
 
-[pySMT](https://github.com/pysmt/pysmt): Provide a SAT independent interface to SAT solvers 
+[pySMT](https://github.com/pysmt/pysmt): Provide a SAT independent interface to SAT solvers
 
 [NetworkX](https://networkx.org/): Graph processing
