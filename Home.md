@@ -45,7 +45,7 @@ possible to implement and insert any logic locking structure/modification in hig
 Verilog circuit and evaluate it directly without any synthesis or structure simplification. This could provide
 researchers with much higher flexibility and easier access to an evaluation platform.
 
-Details of this interface and its usage is available in [SAT Interface](wiki/Formal-Tool-Interface) page.
+Details of this interface and its usage is available in [Formal Tool Interface](wiki/Formal-Tool-Interface) page.
 
 ## SAT Interface
 

@@ -105,7 +105,7 @@ be changed there.
 
 The original ISCAS'85/89 benchmark suite is provided in this repository. These benchmarks are modified for this tool by
 removing unnecessary signals like VDD and GND. More information about benchmarks could be found
-[here](wiki/Benchmarks).
+[here](Benchmarks).
 
 You can generate new benchmark files using n-bit keys for key controlled xor/xnor gates in random places with this
 command:
