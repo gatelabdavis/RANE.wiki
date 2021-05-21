@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="300" src="/gate-lab/RANE/blob/master/Logo.png" />
+  <img width="300" src="/gate-lab/RANE/blob/master/images/Logo.png" />
 </p>
 
 This repository contains RANE, the research platform which was created at George Mason University's GATE Lab to
@@ -14,7 +14,7 @@ The combinational attack is based on the paper proposed by
 late [Pramod Subramanyan](https://ieeexplore.ieee.org/abstract/document/7140252) and has the following algorithm:
 
 <p align="center">
-  <img width="300" src="/gate-lab/RANE/blob/master/sat.png" />
+  <img width="300" src="/gate-lab/RANE/blob/master/images/sat.png" />
 </p>
 
 [El Massad](https://ieeexplore.ieee.org/abstract/document/8203757) proposed an extension to this attack for sequential
@@ -22,7 +22,7 @@ circuits that requires creating a combinational equivalent of the sequential cir
 termination criteria met:
 
 <p align="center">
-  <img width="400" src="/gate-lab/RANE/blob/master/seqsat.png" />
+  <img width="400" src="/gate-lab/RANE/blob/master/images/seqsat.png" />
 </p>
 
 This package includes multiple modules to parse gate level netlists in `bench` and verilog format and to implement these
